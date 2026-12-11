@@ -1,0 +1,87 @@
+{
+  "name": "deskpaws",
+  "productName": "DeskPaws",
+  "version": "1.0.0",
+  "description": "Offline-first AI desktop companion (Dog/Cat × Adam/Eva) powered by local Ollama models",
+  "author": "DeskPaws contributors",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k -n vite,electron -c blue,magenta \"vite\" \"wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:electron && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p electron/tsconfig.json --noEmit && tsc -p renderer/tsconfig.json --noEmit",
+    "backend:bundle": "node scripts/bundle-backend.mjs",
+    "dist": "npm run build && npm run backend:bundle && electron-builder --publish never",
+    "test:backend": "node scripts/run-backend-tests.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.0.0",
+    "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "app.deskpaws.companion",
+    "productName": "DeskPaws",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist-renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/deskpaws-backend",
+        "to": "backend/deskpaws-backend",
+        "filter": ["**/*"]
+      }
+    ],
+    "asar": true,
+    "asarUnpack": ["assets/**"],
+    "win": {
+      "target": ["nsis"],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "DeskPaws listens for the wake words \"Adam\" and \"Eva\" and your spoken requests. Audio is processed locally and never leaves this computer.",
+        "NSCameraUsageDescription": "DeskPaws can take a photo when you ask it to recognise an object. Images are analysed locally.",
+        "NSAppleEventsUsageDescription": "DeskPaws can open and quit applications when you ask it to."
+      }
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "DeskPaws contributors"
+    }
+  }
+}

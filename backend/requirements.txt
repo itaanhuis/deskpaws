@@ -1,0 +1,27 @@
+# DeskPaws backend — core requirements (Python 3.10 – 3.12 recommended; 3.13 works)
+# Everything here runs 100% offline once the model/voice files are downloaded.
+
+# --- Service / API --------------------------------------------------------
+starlette>=0.37
+uvicorn[standard]>=0.29
+httpx>=0.27
+pydantic>=2.6
+platformdirs>=4.2
+psutil>=5.9
+
+# --- Data / imaging -------------------------------------------------------
+numpy>=1.26
+Pillow>=10.2
+mss>=9.0                      # cross-platform screen capture (X11 / Windows / macOS)
+
+# --- Calendar / mail ------------------------------------------------------
+icalendar>=5.0
+recurring-ical-events>=2.2
+caldav>=1.3
+keyring>=25.0                 # OS keychain for mail/CalDAV passwords
+
+# --- Voice (offline) ------------------------------------------------------
+sounddevice>=0.4.6            # PortAudio bindings (mic + speaker)
+faster-whisper>=1.0.3         # STT (CTranslate2, int8 on CPU)
+vosk>=0.3.45                  # default wake-word engine (grammar-restricted KWS)
+piper-tts>=1.2.0              # default TTS (Adam / Eva voices)

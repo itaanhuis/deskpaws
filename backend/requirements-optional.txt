@@ -1,0 +1,11 @@
+# Optional extras — install what you need:  pip install -r requirements-optional.txt
+
+openwakeword>=0.6.0           # neural wake-word engine (use with custom adam.onnx / eva.onnx)
+pvporcupine>=3.0              # Picovoice Porcupine engine (needs a free AccessKey + .ppn files)
+kokoro-onnx>=0.4.0            # higher-quality English TTS ("am_adam" / "af_bella")
+opencv-python-headless>=4.9   # webcam capture in the backend (else Electron fallback is used)
+pywinctl>=0.4                 # active-window tracking so the pet can walk on window title bars
+webrtcvad-wheels>=2.0.11      # more robust voice-activity detection than the energy VAD
+
+# Packaging
+pyinstaller>=6.5
